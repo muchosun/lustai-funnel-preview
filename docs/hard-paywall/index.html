@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Тарифы LustAI · Hard Paywall</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&amp;display=swap">
+  <link rel="stylesheet" href="hard-paywall.css">
+</head>
+<body>
+  <main class="comparison-page">
+    <h1>Тарифы Hard Paywall</h1>
+    <div class="comparison">
+      <section aria-labelledby="current-heading">
+        <h2 class="comparison-heading" id="current-heading">Сейчас на пейволле</h2>
+        <div class="cp-dialog" id="current" lang="en"></div>
+      </section>
+      <section aria-labelledby="proposal-heading">
+        <h2 class="comparison-heading" id="proposal-heading">Новая сетка</h2>
+        <div class="cp-dialog" id="proposal" lang="en"></div>
+        <p class="comparison-note">Скидки справа рассчитаны по цене за день в первом периоде относительно тарифа на 7 дней. Для расчёта месяц принят за 30 дней, год за 365. Продление месячного тарифа пока обсуждается.</p>
+      </section>
+    </div>
+    <p class="comparison-note preview-note">Интерактивный макет. Тарифы можно переключать. Оплата отключена.</p>
+  </main>
+
+  <template id="paywall">
+    <div class="cp-body">
+      <span class="cp-close" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </span>
+      <span class="lust-logo cp-logo">
+        <svg class="lq-logo-mark" viewBox="0 0 512 512" aria-hidden="true">
+          <rect width="512" height="512" rx="112" fill="#e45c8b"/>
+          <path transform="translate(88 80.3) scale(14)" fill="#21060f" d="M12 20.8C12 20.8 4.6 15.8 3.1 9.4C3.1 6.3 5.6 4.3 8.6 4.3C10.3 4.3 11.3 5.3 12 6.7C12.7 5.3 13.7 4.3 15.4 4.3C18.4 4.3 20.9 6.3 20.9 9.4C19.4 15.8 12 20.8 12 20.8Z"/>
+        </svg>
+        <span>Lust AI</span>
+      </span>
+      <div class="cp-proof">
+        <span class="cp-faces" aria-hidden="true">
+          <img class="cp-face" src="paywall-assets/face-1-a2bcbebf.webp" alt="">
+          <img class="cp-face" src="paywall-assets/face-2-876330a7.webp" alt="">
+          <img class="cp-face" src="paywall-assets/face-3-0b46378d.webp" alt="">
+          <img class="cp-face" src="paywall-assets/face-4-a82cdbfe.webp" alt="">
+        </span>
+        <span class="cp-proof-text">
+          <span class="cp-stars" role="img" aria-label="5 stars"></span>
+          <span class="cp-join">Join over 50 million users</span>
+        </span>
+      </div>
+      <h3 class="cp-title">Choose your plan</h3>
+      <fieldset class="cp-plans" aria-label="Choose your plan"></fieldset>
+      <button class="cp-continue" type="button" disabled>Continue</button>
+      <p class="cp-foot">Cancel anytime</p>
+      <p class="plan-renewal" aria-live="polite"></p>
+    </div>
+  </template>
+
+  <template id="plan-row">
+    <div class="cp-slot">
+      <span class="cp-ribbon"></span>
+      <label class="cp-card">
+        <input class="plan-input" type="radio">
+        <span class="cp-radio" aria-hidden="true">
+          <svg class="cp-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m5 12 4 4L19 6"/>
+          </svg>
+        </span>
+        <span class="cp-main">
+          <span class="cp-term"></span>
+          <span class="cp-save"></span>
+          <span class="cp-rate"><s></s><span></span></span>
+        </span>
+        <span class="cp-price">
+          <s class="cp-was-day"></s>
+          <span class="cp-tag">
+            <span class="cp-cur" aria-hidden="true">$</span>
+            <span class="cp-whole" aria-hidden="true"></span>
+            <span class="cp-cents" aria-hidden="true"><span></span><small>per day</small></span>
+            <span class="visually-hidden"></span>
+          </span>
+        </span>
+      </label>
+    </div>
+  </template>
+
+  <script>
+    const tariffs = {
+      current: [
+        { term: '12-MONTH', save: 'SAVE 70%', rate: '$3.99/month', day: '0.13', ribbon: 'MOST POPULAR' },
+        { term: '3-MONTH', save: 'SAVE 35%', rate: '$8.99/month', day: '0.30' },
+        { term: '1-MONTH', save: 'SAVE 29%', rate: '$9.99 1st month', day: '0.33' },
+      ],
+      proposal: [
+        {
+          term: '7 DAYS',
+          rate: '$9.99 today for 7 days',
+          day: '1.43',
+          renewal: 'After 7 days, $79.99 for 4 weeks unless canceled.',
+        },
+        {
+          term: '1-MONTH',
+          save: 'SAVE 65%',
+          rate: '$14.99 today for 1 month',
+          day: '0.50',
+          renewal: 'Proposed renewal after 1 month: $149 for 3 months.',
+        },
+        {
+          term: '12-MONTH',
+          save: 'SAVE 71%',
+          rate: '$149 today for 1 year · $12.42/month',
+          day: '0.41',
+          ribbon: 'BEST VALUE',
+          renewal: 'After 1 year, one payment of $199 for lifetime access unless canceled.',
+        },
+      ],
+    };
+
+    const paywallTemplate = document.querySelector('#paywall');
+    const rowTemplate = document.querySelector('#plan-row');
+
+    function fillOptional(row, selector, text) {
+      const element = row.querySelector(selector);
+      if (text) element.textContent = text;
+      else element.remove();
+    }
+
+    for (const [panel, plans] of Object.entries(tariffs)) {
+      const screen = paywallTemplate.content.cloneNode(true);
+      const stars = screen.querySelector('.cp-stars');
+      const star = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.8 1.2 6.9-6.2-3.3L5.8 21 7 14.1 2 9.3l6.9-1z"/></svg>';
+      stars.innerHTML = star.repeat(5);
+      const options = screen.querySelector('.cp-plans');
+      const renewalNote = screen.querySelector('.plan-renewal');
+
+      if (panel === 'proposal') {
+        renewalNote.textContent = plans[0].renewal;
+        options.addEventListener('change', (event) => {
+          const selectedPlan = plans.find((plan) => plan.term === event.target.value);
+          renewalNote.textContent = selectedPlan.renewal;
+        });
+      } else {
+        renewalNote.remove();
+      }
+
+      plans.forEach((plan, index) => {
+        const row = rowTemplate.content.cloneNode(true);
+        const firstPrice = panel === 'current' ? '$13.99' : '';
+        const firstDailyPrice = panel === 'current' ? '$0.47' : '';
+        const [whole, cents] = plan.day.split('.');
+        const input = row.querySelector('.plan-input');
+        input.name = panel;
+        input.value = plan.term;
+        input.checked = index === 0;
+        row.querySelector('.cp-term').textContent = plan.term;
+        row.querySelector('.cp-rate > span').textContent = plan.rate;
+        row.querySelector('.cp-whole').textContent = whole;
+        row.querySelector('.cp-cents > span').textContent = cents;
+        row.querySelector('.cp-tag .visually-hidden').textContent = `$${plan.day} per day`;
+        fillOptional(row, '.cp-ribbon', plan.ribbon);
+        fillOptional(row, '.cp-save', plan.save);
+        fillOptional(row, '.cp-rate s', firstPrice);
+        fillOptional(row, '.cp-was-day', firstDailyPrice);
+        options.append(row);
+      });
+
+      document.querySelector(`#${panel}`).append(screen);
+    }
+  </script>
+</body>
+</html>
