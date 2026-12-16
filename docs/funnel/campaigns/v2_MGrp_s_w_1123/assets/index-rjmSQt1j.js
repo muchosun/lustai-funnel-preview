@@ -1749,7 +1749,7 @@ For more information, see https://radix-ui.com/primitives/docs/components/${t.do
   a {
     color: inherit;
   }
-`,HC="https://lustai.chat/legal/terms",VC="https://lustai.chat/legal/privacy",UC="By tapping {{button}}, you agree to be charged {{introPrice}} today and {{fullPrice}} {{period}} starting {{date}} until you cancel. Cancel anytime in Profile→Your Plan→Subscription details. Prices in {{currency}}, excl. taxes. <terms>Terms of Use</terms> · <privacy>Privacy Policy</privacy>",WC=({plan:e,renewalPeriod:t,introPeriod:r,buttonLabel:n,termsLink:i=HC,privacyLink:s=VC,className:a})=>{const{i18n:o}=te(),l=new Intl.DateTimeFormat(o.language,{dateStyle:"long"}).format(Q9(new Date,r));return p.jsx(zC,{className:a,children:p.jsx(U,{variant:"label-small",color:"neutral-white",align:"center",children:p.jsx(ce,{i18nKey:"common.subscriptionTerms",defaults:UC,values:{button:n,introPrice:nt(e.price,e.currency),fullPrice:nt(Number(e.original_price),e.currency),period:t,date:l,currency:e.currency},components:{terms:p.jsx("a",{href:i,target:"_blank",rel:"noopener noreferrer"}),privacy:p.jsx("a",{href:s,target:"_blank",rel:"noopener noreferrer"})}})})})},qC=()=>p.jsx(TC,{protectionsProps:{sslLabel:p.jsx(ce,{i18nKey:"whitened.sslEncryption",components:{br:p.jsx("br",{})}}),safeCheckoutLabel:p.jsx(ce,{i18nKey:"whitened.safeCheckout",components:{br:p.jsx("br",{})}})}}),GC=[{id:"plan",step:1},{id:"explore",step:2},{id:"dive",step:3}],s0=["en","es","pt","fr","it","de","ja"],c1=(e,t)=>{const r=t.toLowerCase().split(/[-_]/)[0],n=s0.find(i=>i===r)??s0[0];return`${oe}/characters/${e}/how-works-bg-3-${n}.png`},KC=e=>({stepOne:{bgImageSrc:`${oe}/characters/girl/how-works-bg-1.png`},stepTwo:{bgImageSrc:`${oe}/characters/girl/icons.png`},stepThree:{bgImageSrc:c1("girl",e)},cardPhoneBg:`${oe}/onboarding-white/card-phone-bg.png`}),ZC=e=>({stepOne:{bgImageSrc:`${oe}/paywall/fast-pay-tab-man/app-in-phone.png`},stepTwo:{bgImageSrc:`${oe}/paywall/fast-pay-tab-man/bots-set.png`},stepThree:{bgImageSrc:c1("man",e)},cardPhoneBg:`${oe}/onboarding-white/card-phone-bg.png`}),YC=B.section`
+`,HC="https://lustai.chat/legal/terms",VC="https://lustai.chat/legal/privacy",UC="By tapping {{button}}, you agree to be charged {{introPrice}} today and {{fullPrice}} {{period}} starting {{date}} until you cancel. Cancel anytime in Profile→Your Plan→Subscription details. Prices in {{currency}}, excl. taxes. <terms>Terms of Use</terms> · <privacy>Privacy Policy</privacy>",WC=({plan:e,renewalPeriod:t,introPeriod:r,buttonLabel:n,termsLink:i=HC,privacyLink:s=VC,className:a})=>{const{i18n:o}=te(),l=new Intl.DateTimeFormat(o.language,{dateStyle:"long"}).format(Q9(new Date,r));return p.jsx(zC,{className:a,children:p.jsx(U,{variant:"label-small",color:"neutral-white",align:"center",children:p.jsx(ce,{i18nKey:"common.subscriptionTerms",defaults:UC,values:{button:n,introPrice:nt(e.price,e.currency),fullPrice:nt(Number(e.original_price),e.currency),period:t,date:l,currency:e.currency},components:{terms:p.jsx("a",{href:i,target:"_blank",rel:"noopener noreferrer"}),privacy:p.jsx("a",{href:s,target:"_blank",rel:"noopener noreferrer"})}})})})},qC=()=>p.jsx(TC,{protectionsProps:{sslLabel:p.jsx(ce,{i18nKey:"whitened.sslEncryption",components:{br:p.jsx("br",{})}}),safeCheckoutLabel:p.jsx(ce,{i18nKey:"whitened.safeCheckout",components:{br:p.jsx("br",{})}})}}),GC=[{id:"plan",step:1},{id:"explore",step:2},{id:"dive",step:3}],s0=["en","es","pt","fr","it","de","ja"],c1=(e,t)=>{const r=t.toLowerCase().split(/[-_]/)[0],n=s0.find(i=>i===r)??s0[0];return`${oe}/characters/${e}/how-works-bg-3-${n}.png`},KC=e=>({stepOne:{bgImageSrc:"/lustai-funnel-preview/funnel/lustai-mobile-catalog.jpg"},stepTwo:{bgImageSrc:`${oe}/characters/girl/icons.png`},stepThree:{bgImageSrc:c1("girl",e)},cardPhoneBg:`${oe}/onboarding-white/card-phone-bg.png`}),ZC=e=>({stepOne:{bgImageSrc:"/lustai-funnel-preview/funnel/lustai-mobile-catalog.jpg"},stepTwo:{bgImageSrc:`${oe}/paywall/fast-pay-tab-man/bots-set.png`},stepThree:{bgImageSrc:c1("man",e)},cardPhoneBg:`${oe}/onboarding-white/card-phone-bg.png`}),YC=B.section`
   margin: 32px 0;
 `,QC=B.div`
   margin: 20px 0;
@@ -1768,10 +1768,25 @@ For more information, see https://radix-ui.com/primitives/docs/components/${t.do
   background: var(--card-bg);
 
   ${e=>e.$stepIndex===0&&`
-    background: url(${e.$stepGetPlanBgUrl}), url(${e.$cardPhoneBgUrl}), var(--card-bg);
-    background-position: bottom center, bottom center, 0 0;
-    background-size: 160px 160px, 100% 160px, 100% 100%;
-    background-repeat: no-repeat;
+    position: relative;
+    overflow: hidden;
+    background: url(${e.$cardPhoneBgUrl}) bottom center / 100% 160px no-repeat, var(--card-bg);
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 160px;
+      height: 160px;
+      border: 4px solid #202026;
+      border-bottom: 0;
+      border-radius: 17px 17px 0 0;
+      box-sizing: border-box;
+      background: url(${e.$stepGetPlanBgUrl}) top center / 100% auto no-repeat #141116;
+      pointer-events: none;
+    }
   `}
 
   ${e=>e.$stepIndex===1&&`
