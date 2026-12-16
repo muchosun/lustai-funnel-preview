@@ -1,0 +1,1 @@
+export const plans = [{"id":"pro.rebill_1m_discount","price":19.99,"original_price":39.99,"currency":"EUR","label":"Month"},{"id":"pro.rebill_1w_discount_11_99","price":11.99,"original_price":23.99,"currency":"EUR","label":"Week"},{"id":"pro.rebill_3m_discount","price":29.99,"original_price":59.99,"currency":"EUR","label":"3 Months"}];

@@ -1,0 +1,45 @@
+:root {
+  color-scheme: dark;
+  font-family: Poppins, sans-serif;
+  color: #fff;
+  background: #191127;
+  --muted: #d3c8df;
+  --surface: #2b2240;
+  --border: #524266;
+}
+* { box-sizing: border-box }
+body {
+  min-height: 100dvh;
+  margin: 0;
+  padding: 18px 16px 30px;
+  background: linear-gradient(360deg, #2b0e21 0%, #14111e 49%, #1e0f34 100%);
+}
+.brand { max-width: 508px; margin: 0 auto; display: flex; align-items: center; gap: 6px; font-size: 19px; font-weight: 700 }
+.shell { max-width: 508px; margin: 40px auto 0 }
+h1 { margin: 0 0 14px; font-size: clamp(24px, 5vw, 32px); line-height: 1.24 }
+h2 { font-size: 16px; margin: 0 0 8px }
+p { line-height: 1.55; margin: 0 0 12px }
+.status { color: var(--muted); font-size: 13px }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin: 16px 0 }
+.price { font-size: 26px; font-weight: 600 }
+.button, .secondary {
+  display: block; width: 100%; padding: 11px 16px; border-radius: 12px; text-align: center;
+  color: white; font: 600 14px/20px Poppins, sans-serif; text-decoration: none; cursor: pointer;
+}
+.button { border: 1px solid #8f5af7; background: linear-gradient(180deg, #a77aff 0%, #6d2ceb 100%) }
+.secondary { background: transparent; border: 1px solid var(--border); margin-top: 10px }
+button:disabled { opacity: .62; cursor: wait }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid #c5a5ff; outline-offset: 3px }
+.back { display: inline-block; margin-bottom: 20px; color: var(--muted); font-size: 13px }
+.alert { color: #ffb6ce }
+.chat-title { display: flex; gap: 12px; align-items: center; margin: 20px 0 }
+.chat-title h1 { margin: 0 0 3px }
+.avatar { width: 49px; height: 49px; display: grid; place-items: center; border-radius: 50%; background: #654097; font-size: 22px; flex: none }
+.thread { min-height: min(230px, 35vh); display: grid; gap: 10px; align-content: start; margin: 18px 0 }
+.bubble { width: fit-content; max-width: 92%; background: var(--surface); border-radius: 2px 14px 14px; padding: 12px 14px; margin: 0; overflow-wrap: anywhere }
+.outbound { margin-left: auto; background: #654097; border-radius: 14px 2px 14px 14px }
+.composer { display: flex; gap: 8px; align-items: center }
+.composer input { flex: 1; min-width: 0; color: white; background: #302344; padding: 12px; border-radius: 12px; border: 1px solid var(--border); font: inherit }
+.composer button { width: auto }
+.appearance { color: var(--muted); font-size: 13px; overflow-wrap: anywhere }
+@media (max-width: 430px) { .shell { margin-top: 24px } }
